@@ -1,0 +1,136 @@
+"""Python dictionary exercises 1-8.
+Run in VS Code with the Run button, or in a terminal: python dict_exercises.py
+"""
+
+
+def header(title):
+    print(f"\n{'=' * 10} {title} {'=' * 10}")
+
+
+# ---------------------------------------------------------------
+# EXERCISE 1 - One customer
+# ---------------------------------------------------------------
+header("EXERCISE 1: One customer")
+
+customer = {
+    "name": "Alice",
+    "email": "alice@example.com",
+    "tier": "gold",
+    "ytd_spend": 1250.50,
+}
+
+print(customer["name"])
+print(customer["email"])
+print(customer["tier"])
+print(customer["ytd_spend"])
+print(customer)
+
+# ---------------------------------------------------------------
+# EXERCISE 2 - Update and add
+# ---------------------------------------------------------------
+header("EXERCISE 2: Update and add")
+
+customer["phone"] = "555-123-4567"          # add
+print("After adding phone:   ", customer)
+
+customer["tier"] = "platinum"               # update
+print("After updating tier:  ", customer)
+
+del customer["email"]                       # delete
+print("After deleting email: ", customer)
+
+# ---------------------------------------------------------------
+# EXERCISE 3 - Safe lookup
+# ---------------------------------------------------------------
+header("EXERCISE 3: Safe lookup")
+
+# .get() returns the default instead of crashing
+print(customer.get("email", "no email on file"))
+
+# Bracket notation raises KeyError when the key is missing
+try:
+    print(customer["email"])
+except KeyError as err:
+    print(f"KeyError caught: the key {err} does not exist")
+
+# ---------------------------------------------------------------
+# EXERCISE 4 - Iterate
+# ---------------------------------------------------------------
+header("EXERCISE 4: Iterate")
+
+# With .items(): each loop gives you both the key AND the value
+for key, value in customer.items():
+    print(f"{key}: {value}")
+
+print("--- without .items() ---")
+
+# Without .items(): looping over a dict gives only the KEYS,
+# so you have to look up each value yourself with customer[key].
+# .items() is cleaner because it hands you the (key, value) pair directly.
+for key in customer:
+    print(f"{key}: {customer[key]}")
+
+# ---------------------------------------------------------------
+# EXERCISE 5 - Lookup table
+# ---------------------------------------------------------------
+header("EXERCISE 5: Lookup table")
+
+tier_discounts = {"bronze": 0, "silver": 0.05, "gold": 0.10, "platinum": 0.15}
+
+tier = customer["tier"]
+discount = tier_discounts.get(tier, 0)      # default 0 if tier is unknown
+price = 200
+final_price = price * (1 - discount)
+
+print(f"{tier} - {discount:.0%} - final price ${final_price:.2f}")
+
+# ---------------------------------------------------------------
+# EXERCISE 6 - List of dicts
+# ---------------------------------------------------------------
+header("EXERCISE 6: List of dicts")
+
+customers = [
+    {"name": "Alice", "tier": "platinum"},
+    {"name": "Bob", "tier": "silver"},
+    {"name": "Carol", "tier": "bronze"},
+    {"name": "Dave", "tier": "gold"},
+]
+
+purchase = 300
+for c in customers:
+    rate = tier_discounts.get(c["tier"], 0)
+    discount_amount = purchase * rate
+    print(f"{c['name']:<6} | {c['tier']:<9} | discount: ${discount_amount:.2f}")
+
+# ---------------------------------------------------------------
+# EXERCISE 7 - Nested catalog
+# ---------------------------------------------------------------
+header("EXERCISE 7: Nested catalog")
+
+catalog = {
+    "Widget A": {"price": 9.99, "stock": 150},
+    "Gadget C": {"price": 49.99, "stock": 8},
+}
+
+for product, info in catalog.items():
+    if info["stock"] < 20:
+        print(f"LOW STOCK: {product} (only {info['stock']} left)")
+
+# ---------------------------------------------------------------
+# EXERCISE 8 - Sales by region
+# ---------------------------------------------------------------
+header("EXERCISE 8: Sales by region")
+
+transactions = [
+    {"region": "South", "amount": 300},
+    {"region": "North", "amount": 150},
+    {"region": "South", "amount": 200},
+]
+
+summary = {}
+for t in transactions:
+    region = t["region"]
+    summary[region] = summary.get(region, 0) + t["amount"]   # accumulate
+
+for region in sorted(summary):              # sorted by region name
+    print(f"{region}: {summary[region]}")
