@@ -1,0 +1,60 @@
+RETAIL SALES ANALYSIS - SUMMARY OF FINDINGS
+ISM2411 Module 16 Capstone
+
+DATA OVERVIEW
+The data covers 5,000 orders from January 1 to December 31, 2025, from 800
+different customers across four regions and 15 products. Total revenue for the
+year was about $1.92 million, with an average order of $384.87.
+
+DATA CLEANING
+- 50 orders had no region listed. I labeled them "Unknown" instead of deleting
+ Them have their $14,560 in sales still in the totals less than 1% of revenue.
+- Order dates were stored as text, so I converted them to real dates.
+- 49 orders were very large bulk orders 50 or more units, mostly cheap items
+ like printer paper and notebook packs. The prices matched the normal price
+ For each product so I kept them. All together they represented around 3.5% of revenue.
+
+KEY FINDINGS
+
+1. Products
+Laptops are the biggest seller by far, at about $393,000 roughly 20% of all
+revenue. Tablets and monitors are next. These three products together bring
+in around 42% of total revenue, having been only 3 of the 15 products.
+The business depends heavily on its higher priced electronics.
+
+2. Revenue over time
+Monthly revenue was pretty much flat at around $137k to $179k.
+May was the best month $178,784 and February was the weakest $137,480.
+January was also strong $177,236, and sales dipped a bit in the fall before
+Recovering a bit in December. No clear year on year growth trend.
+
+3. Regions
+The South region leads with about $625,000 32% of revenue, followed by the
+West 26%, North 22%, and East 19%. The East region has the lowest sales
+and could be the best place to look for room to grow.
+
+4. Customers
+Revenue is spread out well across customers. The top 10 customers together
+account for only about 7% of revenue, with the best customer C1087 spending
+about $18,900 for the year. The typical customer spent about $1,900. Losing a
+single customer would not hurt the business much.
+
+5. Typical order size
+The average order is $384.87, the median order is $189.50.
+Most orders are small, and a smaller number of large orders laptops, bulk
+purchases pull the average up. Because of this, the median is a better
+picture of what a normal order would look like.
+
+RECOMMENDATIONS
+- Keep laptops, tablets, and monitors well stocked, since they drive the most
+ revenue.
+- Look at why the East region sells less than the South and West.
+- Look at why February sales were so weak and whether a promotion might be of any benefit.
+- Fix the data entry so that every order has a region.
+
+CHARTS saved in the charts folder
+- top10_products.png
+- monthly_revenue.png
+- region_revenue.png
+- top10_customers.png
+- order_revenue_hist.png
