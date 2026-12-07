@@ -2,6 +2,12 @@ Retail Sales Analysis (ISM2411 Capstone)
 This project cleans a year of retail sales data (2025) and answers business
 questions about products, time trends, regions, and customers using Python and
 pandas.
+
+video
+
+https://youtu.be/WnVcNTY7Jdk
+
+
 Folder layout
 capstone_project/
 ├── data/
